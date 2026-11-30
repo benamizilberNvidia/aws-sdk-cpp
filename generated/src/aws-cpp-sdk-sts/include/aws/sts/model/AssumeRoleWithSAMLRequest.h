@@ -29,7 +29,8 @@ class AssumeRoleWithSAMLRequest : public STSRequest {
   inline virtual const char* GetServiceRequestName() const override { return "AssumeRoleWithSAML"; }
 
   AWS_STS_API Aws::String SerializePayload() const override;
-
+  AWS_STS_API smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override;
+  AWS_STS_API Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeInput() const override;
   AWS_STS_API Aws::Vector<smithy::AuthSchemeOption> GetRequestSpecificSupportedAuth() const override;
 
  protected:

@@ -32,9 +32,8 @@ class TrustedIdentityPropagationContext {
   AWS_STS_API TrustedIdentityPropagationContext() = default;
   AWS_STS_API TrustedIdentityPropagationContext(const Aws::Utils::Xml::XmlNode& xmlNode);
   AWS_STS_API TrustedIdentityPropagationContext& operator=(const Aws::Utils::Xml::XmlNode& xmlNode);
-
   AWS_STS_API void OutputToStream(Aws::OStream& ostream, const char* location, unsigned index, const char* locationValue) const;
-  AWS_STS_API void OutputToStream(Aws::OStream& oStream, const char* location) const;
+  AWS_STS_API void OutputToStream(Aws::OStream& ostream, const char* location) const;
 
   ///@{
   /**

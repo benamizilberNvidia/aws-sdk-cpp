@@ -3,7 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
+#include <aws/core/utils/HashingUtils.h>
 #include <aws/core/utils/StringUtils.h>
+#include <aws/core/utils/UnreferencedParam.h>
+#include <aws/core/utils/logging/LogMacros.h>
 #include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/core/utils/xml/XmlSerializer.h>
 #include <aws/sts/model/TrustedIdentityPropagationContext.h>
@@ -19,52 +22,11 @@ namespace Model {
 
 TrustedIdentityPropagationContext::TrustedIdentityPropagationContext(const XmlNode& xmlNode) { *this = xmlNode; }
 
-TrustedIdentityPropagationContext& TrustedIdentityPropagationContext::operator=(const XmlNode& xmlNode) {
-  XmlNode resultNode = xmlNode;
+TrustedIdentityPropagationContext& TrustedIdentityPropagationContext::operator=(const XmlNode&) { return *this; }
 
-  if (!resultNode.IsNull()) {
-    XmlNode originIdentityNode = resultNode.FirstChild("OriginIdentity");
-    if (!originIdentityNode.IsNull()) {
-      m_originIdentity = originIdentityNode;
-      m_originIdentityHasBeenSet = true;
-    }
-    XmlNode transactionContextNode = resultNode.FirstChild("TransactionContext");
-    if (!transactionContextNode.IsNull()) {
-      m_transactionContext = transactionContextNode;
-      m_transactionContextHasBeenSet = true;
-    }
-  }
+void TrustedIdentityPropagationContext::OutputToStream(Aws::OStream&, const char*, unsigned, const char*) const {}
 
-  return *this;
-}
-
-void TrustedIdentityPropagationContext::OutputToStream(Aws::OStream& oStream, const char* location, unsigned index,
-                                                       const char* locationValue) const {
-  if (m_originIdentityHasBeenSet) {
-    Aws::StringStream originIdentityLocationAndMemberSs;
-    originIdentityLocationAndMemberSs << location << index << locationValue << ".OriginIdentity";
-    m_originIdentity.OutputToStream(oStream, originIdentityLocationAndMemberSs.str().c_str());
-  }
-
-  if (m_transactionContextHasBeenSet) {
-    Aws::StringStream transactionContextLocationAndMemberSs;
-    transactionContextLocationAndMemberSs << location << index << locationValue << ".TransactionContext";
-    m_transactionContext.OutputToStream(oStream, transactionContextLocationAndMemberSs.str().c_str());
-  }
-}
-
-void TrustedIdentityPropagationContext::OutputToStream(Aws::OStream& oStream, const char* location) const {
-  if (m_originIdentityHasBeenSet) {
-    Aws::String originIdentityLocationAndMember(location);
-    originIdentityLocationAndMember += ".OriginIdentity";
-    m_originIdentity.OutputToStream(oStream, originIdentityLocationAndMember.c_str());
-  }
-  if (m_transactionContextHasBeenSet) {
-    Aws::String transactionContextLocationAndMember(location);
-    transactionContextLocationAndMember += ".TransactionContext";
-    m_transactionContext.OutputToStream(oStream, transactionContextLocationAndMember.c_str());
-  }
-}
+void TrustedIdentityPropagationContext::OutputToStream(Aws::OStream&, const char*) const {}
 
 }  // namespace Model
 }  // namespace STS

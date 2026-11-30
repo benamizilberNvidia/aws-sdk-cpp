@@ -29,7 +29,8 @@ class AssumeRoleWithWebIdentityRequest : public STSRequest {
   inline virtual const char* GetServiceRequestName() const override { return "AssumeRoleWithWebIdentity"; }
 
   AWS_STS_API Aws::String SerializePayload() const override;
-
+  AWS_STS_API smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override;
+  AWS_STS_API Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeInput() const override;
   AWS_STS_API Aws::Vector<smithy::AuthSchemeOption> GetRequestSpecificSupportedAuth() const override;
 
  protected:
@@ -39,8 +40,8 @@ class AssumeRoleWithWebIdentityRequest : public STSRequest {
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) of the role that the caller is assuming.</p>
-   *  <p>Additional considerations apply to Amazon Cognito identity pools that
-   * assume <a
+   * <p>Additional considerations apply to Amazon Cognito identity pools that assume
+   * <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html">cross-account
    * IAM roles</a>. The trust policies of these roles must accept the
    * <code>cognito-identity.amazonaws.com</code> service principal and must contain

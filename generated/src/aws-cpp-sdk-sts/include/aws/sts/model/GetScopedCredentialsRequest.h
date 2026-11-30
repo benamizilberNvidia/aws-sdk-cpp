@@ -27,6 +27,8 @@ class GetScopedCredentialsRequest : public STSRequest {
   inline virtual const char* GetServiceRequestName() const override { return "GetScopedCredentials"; }
 
   AWS_STS_API Aws::String SerializePayload() const override;
+  AWS_STS_API smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override;
+  AWS_STS_API Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeInput() const override;
 
  protected:
   AWS_STS_API void DumpBodyToUrl(Aws::Http::URI& uri) const override;
@@ -44,11 +46,11 @@ class GetScopedCredentialsRequest : public STSRequest {
    * scope down policy cannot exceed 2,048 characters. The JSON policy characters can
    * be any ASCII character from the space character to the end of the valid
    * character list (\u0020 through \u00FF). It can also include the tab (\u0009),
-   * linefeed (\u000A), and carriage return (\u000D) characters.</p>  <p>An
-   * internal conversion compresses the inline scope down policy into a packed binary
-   * format that has a separate limit. If the packed policy exceeds this limit, the
-   * request fails with <code>PackedPolicyTooLarge</code>.</p> <p>If the document is
-   * not valid IAM policy JSON, the request fails with
+   * linefeed (\u000A), and carriage return (\u000D) characters.</p>  <p>An internal
+   * conversion compresses the inline scope down policy into a packed binary format
+   * that has a separate limit. If the packed policy exceeds this limit, the request
+   * fails with <code>PackedPolicyTooLarge</code>.</p> <p>If the document is not
+   * valid IAM policy JSON, the request fails with
    * <code>MalformedPolicyDocument</code>.</p>
    */
   inline const Aws::String& GetPolicy() const { return m_policy; }

@@ -3,7 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
+#include <aws/core/utils/HashingUtils.h>
 #include <aws/core/utils/StringUtils.h>
+#include <aws/core/utils/UnreferencedParam.h>
+#include <aws/core/utils/logging/LogMacros.h>
 #include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/core/utils/xml/XmlSerializer.h>
 #include <aws/sts/model/TransactionContext.h>
@@ -19,54 +22,11 @@ namespace Model {
 
 TransactionContext::TransactionContext(const XmlNode& xmlNode) { *this = xmlNode; }
 
-TransactionContext& TransactionContext::operator=(const XmlNode& xmlNode) {
-  XmlNode resultNode = xmlNode;
+TransactionContext& TransactionContext::operator=(const XmlNode&) { return *this; }
 
-  if (!resultNode.IsNull()) {
-    XmlNode identityProviderNode = resultNode.FirstChild("IdentityProvider");
+void TransactionContext::OutputToStream(Aws::OStream&, const char*, unsigned, const char*) const {}
 
-    if (!identityProviderNode.IsNull()) {
-      XmlNode identityProviderEntry = identityProviderNode.FirstChild("entry");
-      m_identityProviderHasBeenSet = !identityProviderEntry.IsNull();
-      while (!identityProviderEntry.IsNull()) {
-        XmlNode keyNode = identityProviderEntry.FirstChild("key");
-        XmlNode valueNode = identityProviderEntry.FirstChild("value");
-        m_identityProvider[keyNode.GetText()] = valueNode.GetText();
-        identityProviderEntry = identityProviderEntry.NextNode("entry");
-      }
-
-      m_identityProviderHasBeenSet = true;
-    }
-  }
-
-  return *this;
-}
-
-void TransactionContext::OutputToStream(Aws::OStream& oStream, const char* location, unsigned index, const char* locationValue) const {
-  if (m_identityProviderHasBeenSet) {
-    unsigned identityProviderIdx = 1;
-    for (auto& item : m_identityProvider) {
-      oStream << location << index << locationValue << ".IdentityProvider.entry." << identityProviderIdx
-              << ".key=" << StringUtils::URLEncode(item.first.c_str()) << "&";
-      oStream << location << index << locationValue << ".IdentityProvider.entry." << identityProviderIdx
-              << ".value=" << StringUtils::URLEncode(item.second.c_str()) << "&";
-      identityProviderIdx++;
-    }
-  }
-}
-
-void TransactionContext::OutputToStream(Aws::OStream& oStream, const char* location) const {
-  if (m_identityProviderHasBeenSet) {
-    unsigned identityProviderIdx = 1;
-    for (auto& item : m_identityProvider) {
-      oStream << location << ".IdentityProvider.entry." << identityProviderIdx << ".key=" << StringUtils::URLEncode(item.first.c_str())
-              << "&";
-      oStream << location << ".IdentityProvider.entry." << identityProviderIdx << ".value=" << StringUtils::URLEncode(item.second.c_str())
-              << "&";
-      identityProviderIdx++;
-    }
-  }
-}
+void TransactionContext::OutputToStream(Aws::OStream&, const char*) const {}
 
 }  // namespace Model
 }  // namespace STS
